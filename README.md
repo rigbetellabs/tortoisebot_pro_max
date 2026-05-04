@@ -1,6 +1,6 @@
 
 # Tortoisebot Pro-MAX 
-## ROS1 Noetic Release
+## ROS 2 Humble Release
 
 ![tortoisebotpromax Logo](img/logo.png)
 
@@ -16,7 +16,7 @@ Certain sensitive packages and scripts have been excluded to maintain privacy st
 
 **Contents:**  
 - **Documentation:** Detailed guides and technical specifications.
-- **Codebase:** Essential source code for *Cepheus Robot*.
+- **Codebase:** Essential source code for *TortoisebotProMax Robot*.
 - **Resources:** Supplementary materials and dependencies.
 
 
@@ -34,71 +34,155 @@ For inquiries and collaboration opportunities, reach out to RigBetel Labs.
 --- 
 
 ## Table of Contents
-- [**1. Installation**](#1-installation)
-- [**2. Connection**](#2-connection)
-- [**3. Package Description**](#3-package-description)
-   - [**3.1 tortoisebotpromax_description**](#31-tortoisebotpromax_description)
-   - [**3.2 tortoisebotpromax_firmware**](#32-tortoisebotpromax_firmware)
-   - [**3.3 tortoisebotpromax_gazebo**](#33-tortoisebotpromax_gazebo)
-   - [**3.4 tortoisebotpromax_navigation**](#34-tortoisebotpromax_navigation)
-   - [**3.5 tortoisebotpromax_odometry**](#35-tortoisebotpromax_odometry)
-   - [**3.6 tortoisebotpromax_slam**](#36-tortoisebotpromax_slam)
+- [**1. Package Description**](#1-package-description)
+   - [**1.1 tortoisebotpromax_description**](#11-tortoisebotpromax_description)
+   - [**1.2 tortoisebotpromax_firmware**](#12-tortoisebotpromax_firmware)
+   - [**1.3 tortoisebotpromax_gazebo**](#13-tortoisebotpromax_gazebo)
+   - [**1.4 tortoisebotpromax_navigation**](#14-tortoisebotpromax_navigation)
+   - [**1.5 tortoisebotpromax_bringup**](#15-tortoisebotpromax_bringup)
+   - [**1.6 tortoisebotpromax_slam**](#16-tortoisebotpromax_slam)
+- [**2. Simulation**](#2-simulation)
+- [**3. Real Robot**](#3-real-robot)
 - [**4. Launch Sequence**](#4-launch-sequence)
    - [**4.1 Map Generation**](#41-map-generation)
    - [**4.2 Autonomous Navigation**](#42-autonomous-navigation-in-the-saved-map)
-- [**5. Important Low level Topics**](#5-low-level-ros-topics)
-- [**6. tortoisebotpromax Robot Parameters**](#6-tortoisebotpromax-robot-parameters)
+   - [**4.3 Visualizing in remote PC**](#43-visualizing-in-remote-pc)
+- [**5. Features via ROS Topics**](#5-features-via-ros-topics)
+- [**6. Tortoisebot Pro Max Robot Parameters**](#6-tortoisebotpromax-robot-parameters)
 - [**7. Diagnostic Tests**](#7-diagnostic-tests)
-- [**8. Joystick Control Instructions**](#8-joystick-control-instructions)
+- [**8. USB Port Configuration**](#8-usb-ports-configuration)
 
-## 1. Installation
 
+## 1. Package Description
+
+### 1.1 tortoisebotpromax_description
+
+Holds the robot description including URDF, STL, config files for RVIZ, and Gazebo.
+
+| File               | Description                                 | Nodes Launched                    |
+|--------------------|---------------------------------------------|-----------------------------------|
+| [display.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_description/launch/display.launch.py)         | Launches Gazebo simulation with all necessary plugins and state publishers, along with RViz.                                                                                                                                     | robot_state_publisher, joint_state_publisher, rviz2, gazebo_ros                     |
+|[rviz.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_description/launch/rviz.launch.py)           | Launches RViz2 with necessary configuration.                                                                                                                                                                                      | rviz2 with configured settings                                                         |
+| [state_publisher.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_description/launch/state_publisher.launch.py) | Launches state publishers for the robot, including robot_state_publisher and joint_state_publisher nodes.                                                                                                                                                                                         | robot_state_publisher, joint_state_publisher                                            |
+
+
+### 1.2 tortoisebotpromax_firmware
+
+Provides sensor and actuation topics.
+
+| File                | Description                                             | Nodes Launched                |
+|---------------------|---------------------------------------------------------|-------------------------------|
+| [auto_joy_teleop.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/auto_joy_teleop.launch.py) | Launches the joy node and auto joy node for complete joystick and waypoint-based control of the robot using a joystick.                                                                                  | joy_node, auto_joy_teleop                   |
+| [hubble_scripts.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/hubble_scripts.launch.py)  | Provides feedback to the controller about network data and navigation data, including network_pub node and goal_status_publisher node.                                                              | network_publisher (freezed binaries), goal_status_publisher (freezed binaries) | |
+| [realsense_d435i.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/realsense_d435i.launch.py)   | Launches ROS 2 Realsense packages with point cloud enabling.|ROS 2 Realsense packages
+| [micro_ros.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/micro_ros.launch.py)   | Launches MicroROS                                                                                                                                      | Micro ROS                 |
+### 1.3 tortoisebotpromax_gazebo
+Simulation environment for tortoisebotpromax in Gazebo Classic and Ignition Gazebo (Fortress).
+
+| File                | Description                                             | Nodes Launched                |
+|---------------------|---------------------------------------------------------|-------------------------------|
+|  [gazebo.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_gazebo/launch/gazebo.launch.py)      | Launches a Gazebo Classic environment with a specified world, along with the gazebo_ros node.                                    | gazebo_ros node                                         |
+|  [ignition_sim.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_gazebo/launch/ignition_sim.launch.py) | Launches an Ignition Gazebo environment with the ROS-Ignition bridge and spawn nodes. | ros_gz_sim, ros_gz_bridge, robot_state_publisher |
+|  [spawn_robot.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_gazebo/launch/spawn_robot.launch.py) | Spawns the robot in Gazebo Classic. | gazebo_ros node, robot_state_publisher, joint_state_publisher |
+
+### 1.4 tortoisebotpromax_navigation
+Autonomous navigation of the robot using `move_base` in a known as well as an unknown environment.
+
+| File                         | Description                              | Nodes Launched                              |
+|------------------------------|------------------------------------------|------------------------------------------------------|
+| [navigation.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_navigation/launch/navigation.launch.py)| Launches all the necessary nodes for Nav2-based robot navigation with the necessary parameters for the specified robot.                                 | Nav2 navigation nodes (e.g., planner, controller, recovery nodes) with specified parameters. |
+| [map_saver.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_navigation/launch/map_saver.launch.py) | Saves the map created during exploration mode to the maps directory.                                                                                        | map_saver node |
+
+### 1.5 tortoisebotpromax_bringup
+| File       | Description                                                                                                                   |
+|------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [autobringup.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_bringup/launch/autobringup.launch.py)   | Launches the whole autonomous suite, including navigation, exploration, localization, LiDAR packages, RealSense packages, MicroROS(launched separately), simulation, state publisher, RViz, and Hubble scripts.                                 |
+| [bringup.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_bringup/launch/bringup.launch.py)       | Brings up all the sensors and hardware components on the robot, MicroROS(launched separately), LiDAR, RealSense, and Hubble scripts.                                                                                                    |
+### 1.6 tortoisebotpromax_slam
+Simultaneous Localization and Mapping (SLAM) for the robot.
+
+| File                    | Description                                             | Additional Information                          |
+|-------------------------|---------------------------------------------------------|--------------------------------------------------|
+| [cartographer.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_slam/launch/cartographer.launch.py)  | Launches the Cartographer node for SLAM and localization tasks.                                                                         | Cartographer node                        |
+| [slam_toolbox.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_slam/launch/slam_toolbox.launch.py)  | Launches the SLAM Toolbox for performing SLAM in unknown environments.                                                                  | SLAM Toolbox node                       |
+
+
+## 2. Simulation
+For simulation, below process needs to be done in laptop/PC with ROS 2 Humble installed in it.
+
+Lets first source the models necessary for visualzing the simulation world
 ```bash
-cd ~/ros1_ws/src  # Assuming ros1_ws is the name of the workspace
+cd ~ 
+git clone -b ros2 https://github.com/aws-robotics/aws-robomaker-small-house-world.git
+```
+Now direct your Gazebo Model Path to the following directory:
+```
+echo 'export GAZEBO_MODEL_PATH=~/aws-robomaker-small-house-world/models:$GAZEBO_MODEL_PATH' >> ~/.bashrc
+
+source ~/.bashrc
 ```
 
-Clone the repository into your workspace:
-
+Now clone the TTB-ProMax repository into your workspace:
 ```bash
-git clone https://github.com/rigbetellabs/tortoisebot_pro_max.git
+cd ~/ros2_ws/src  # Assuming ros2_ws is the name of the workspace
+git clone -b ros2-humble https://github.com/rigbetellabs/tortoisebot_pro_max.git
 ```
 
 Install dependent packages:
 
 ```bash
-cd ~/ros1_ws/src/tortoisebot_pro_max
+cd ~/ros2_ws/src/tortoisebot_pro_max
 cat requirements.txt | xargs sudo apt-get install -y 
-```
-
-> [!NOTE]
-> Check if you already have the ydlidar packages installed; if not, get the packages from repos below.
-
-```bash
-cd ~/ros1_ws/src/
-git clone https://github.com/rigbetellabs/ydlidar_ros.git
 ```
 
 > [!NOTE]
 > Custom joystick control script currently runs on the robot, enabling waypoint storage and navigation through joy buttons. This node can be accessed on:
 
 ```bash
-cd ~/ros1_ws/src/
-git clone https://github.com/rigbetellabs/joy_with_waypoint_nav.git
+cd ~/ros2_ws/src/
+git clone -b ros2-humble https://github.com/rigbetellabs/joy_with_waypoint_nav.git
 ```
 
 Build the workspace:
 
 ```bash
-cd ~/ros1_ws
-catkin_make
+cd ~/ros2_ws
+colcon build
 ```  
 
-## 2. Connection
+To Launch simulation (Defaults to Ignition Gazebo):
+```bash
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py use_sim_time:=True
+```
+
+To Launch simulation using Gazebo Classic:
+```bash
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py use_sim_time:=True classic:=True
+```
+>[!NOTE] bringup.launch.py can not be launched in simulation as it is robot specific launch file to bringup all the sensors and hardware components on the robot.
+
+The gazebo world looks like this:
+
+![playground](img/playground2.jpeg)
+![playground](img/playground.png)
+
+
+## 3. Real Robot
+
+### Modes of robot.
+There are two modes of robot 
+#### 1. Demo Mode - ROS is running on the robot.
+#### 2. Development Mode - No ROS node is running on the robot.
+
+>By default, When robot is switched on for first time once it is delivered to you, the robot is programmed to be started up automatically in demo mode ,with its ros running without the need for any wifi network.
+
+>During demo mode, robot can do autonomous navigation using joystick.  Refer below image to understand the working of joystick.
+
+![autojoy](img/autojoyteleop.png)
+
+>As robot is currently  not connected with any WiFi, We can not perform SSH, visualize it in rviz or  switch it to development mode. For us to do all that we need to follow the process of initial WiFi setup.
 
 ### Initial Wifi Setup
-
-> [!NOTE]
-> By default, the robot is programmed to be started up automatically upon bootup, with its ros running locally without the need for any wifi network.
 
 Follow the steps below to connect the robot to your desired Wifi network
 #### 1. Create a mobile hotspot
@@ -126,11 +210,16 @@ Power on the robot and wait until it connects to your hotspot network
 
 - Open a new terminal, and enter the SSH credentials
 ```bash
-ssh "your-robot-name"@"your-robot-ip"  
-pwd: "your-robot-password"
+# Method 1-ssh using user name 
+ssh ttb-promax@192.168.51.102  
+pwd: "rbl@2020"
+
+#Method 2 -ssh using ip address 
+ssh ttb-promax@rigbetellabs.local  
+pwd: "rbl@2020"
 ```
 > [!TIP]
-> The robot name and password have been provided to you while deployment, they have also been marked on the PC present inside the robot. IP can be seen on the display of robot once connected
+> IP can be seen on the display of robot once connected with WiFi
 
 
 | Method1           | Method2                            | 
@@ -159,162 +248,78 @@ sudo nmcli device wifi connect "your-wifi-name" password "your-wifi-password"
 
 ![Step1](img/wifissh.jpeg) 
 
-To use your PC as a Slave Device to your Cepheus:
 
-```bash
-nano ~/.bashrc
-export ROS_MASTER_URI=http://"ip address of the robot":11311
-export ROS_IP="ip address of your pc"
-```
-
-### USB ports Configuration
-> [!IMPORTANT]
-> Make sure if you dissasemble the robot, reconnect the USB ports as per the following diagram:
-
-![USB Port Connections](img/port_connections.png)
-
-## 3. Package Description
-
-### 3.1 tortoisebotpromax_description
-
-Holds the robot description including URDF, STL, config files for RVIZ, and Gazebo.
-
-| File               | Description                                 | Nodes Launched                    |
-|--------------------|---------------------------------------------|-----------------------------------|
-| [`display.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_description/launch/display.launch)   | Visualize the URDF of the robot in RVIZ.    | RVIZ, robot_state_publisher, joint_state_publisher      |
-| [`gazebo.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_description/launch/gazebo.launch)    | Visualize the Robot in an empty world within Gazebo. | Gazebo, robot_state_publisher    |
-
-### 3.2 tortoisebotpromax_firmware
-
-Provides sensor and actuation topics.
-
-| File                | Description                                             | Nodes Launched                |
-|---------------------|---------------------------------------------------------|-------------------------------|
-| [`bringup.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_firmware/launch/bringup.launch)    | Brings up all the sensors and actuators on the robot | robot_state_publisher, joint_state_publisher, serial_node, joy, auto_joy_teleop, lidar_node |
-| [`demo_mode.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_firmware/launch/demo_mode.launch)       | Single launch file to start all nodes for mapping and navigation, accepts waypoints via joystick control. | brings up bringup.launch, server_bringup.launch and tortoisebotpromax_navigation.launch all at once |
-| [`ydlidar_s2.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_firmware/launch/ydlidar_s2.launch) | Launch file for YDLIDAR X2 lidar configuration.        | ydlidar_node |
-| [`odom_pub.py`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_firmware/scripts/odom_pub.py)       | Publishes odometry from TF published by Cartographer.   | odom_publisher                           |
-| [`network_pub`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_firmware/scripts/network_pub.py)       | Retrieves and publishes the Wifi/Hotspot network data   | network_status                           |
-| [`send_goalstatus`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_firmware/scripts/send_goalstatus.py)       | Provides navigation status to the microcontroller   | nav_status                           |
-
-### 3.3 tortoisebotpromax_gazebo
-Simulation environment for tortoisebotpromax in Gazebo.
-
-| File                | Description                                             | Nodes Launched                |
-|---------------------|---------------------------------------------------------|-------------------------------|
-| [`tortoisebotpromax_empty_world.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_gazebo/launch/tortoisebotpromax_empty_world.launch)  | Launch robot in gazebo with an empty world       | robot_state_publisher, gazebo_ros |
-| [`tortoisebotpromax_playground.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_gazebo/launch/tortoisebotpromax_playground.launch)  | Launch robot in gazebo with an office simulation world      | robot_state_publisher, gazebo_ros |
-
-### 3.4 tortoisebotpromax_navigation
-Autonomous navigation of the robot using `move_base` in a known as well as an unknown environment.
-
-| File                         | Description                              | Nodes Launched                              |
-|------------------------------|------------------------------------------|------------------------------------------------------|
-| [`amcl.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_navigation/launch/amcl.launch)                | Localize the robot in the environment.   | amcl                                              |
-| [`move_base.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_navigation/launch/move_base.launch)           | Node responsible for moving the robot, avoiding obstacles. | move_base                   |
-| [`carto_navigation.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_navigation/launch/carto_navigation.launch) | Launches `move_base` with pre-saved or online-generated map using cartographer. | cartographer_occupancy_grid_node, map_server, rviz, move_base      |
-| [`gmap_amcl.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_navigation/launch/gmap_amcl.launch) | Launches `move_base` with pre-saved or online-generated map using gmapping and amcl. | gmapping, map_server, rviz, amcl, move_base      |
-### 3.5 tortoisebotpromax_odometry
-Rtabmap, Ekf and Cartographer based odometry packages.
-
-| File                    | Description                                             | Additional Information                          |
-|-------------------------|---------------------------------------------------------|--------------------------------------------------|
-| [`carto_odometry.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_odometry/launch/carto_odometry.launch) | Launches Cartographer node for lidar-based odometry.   | cartographer_ros, cartographer                   |
-| [`icp_fuse.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_odometry/launch/icp_fuse.launch) | Launches Rtabmap-ICP and EKF nodes for lidar and IMU fused odometry.   | icp_odometry, ekf_localization_node, alpha_beta_filter                  | 
-
-### 3.6 tortoisebotpromax_slam
-Simultaneous Localization and Mapping (SLAM) for the robot.
-
-| File                    | Description                                             | Additional Information                          |
-|-------------------------|---------------------------------------------------------|--------------------------------------------------|
-| [`carto_slam`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_slam/launch/carto_slam.launch)          | Generates a map of the environment using Cartographer.  | cartographer_occupancy_grid_node                                             |
-| [`gmapping_slam`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_slam/launch/gmapping_slam.launch)          | Generates a map of the environment using Cartographer.  | gmapping_node                                             |
-| [`map_saver.launch`](https://github.com/rigbetellabs/tortoisebotpromax/blob/noetic-release/tortoisebotpromax_slam/launch/map_saver.launch)      | Saves the generated map for navigation.                 | map_server                                            |
 
 
 ## 4. Launch Sequence
+### Switching mode in robot
 > [!NOTE]
-> By default, the robot is programmed to be started up automatically upon bootup, with its ros running locally without the need for any wifi network. To get into the development mode of the robot, ssh into the robot and run
+> By default, the robot is programmed to be started up automatically in demo mode, with its ros running on robot without the need for any wifi network. To get into the development mode of the robot, ssh into the robot and run
 
 ```bash
-cd ~/ros1_ws/src/cepheus
+cd ros2_ws/src/tortoisebot_pro_max
 ./development.sh
 ```
-This will stop all your local ros servers permanently and allow you to test your launch files according to will. If you need the robot to be upstart upon bootup again, you can always enable it using
+> [!NOTE]
+This will stop all the running ros processes permanently on the robot  and allowing you to test your launch files accordingly. If you need the robot to  upstart i.e. (Starting desired ROS processes automatically on boot) use the below command to start demo mode 
 ```bash
-cd ~/ros1_ws/src/cepheus
+cd ros2_ws/src/tortoisebot_pro_max
 ./demo.sh
 ```
 
 
-### Simulation
-
-```bash
-roslaunch tortoisebotpromax_gazebo tortoisebotpromax_playground.launch
-```
-The gazebo world looks like this:
-![playground](img/playground.png)
-
 ### Real Robot
-#### (Make sure you are in development mode before manually launching the following scripts)
+> [!NOTE]
+>Make sure you are in development mode before manually launching the following scripts)
+For complete startup of the robot with all its features and autonomous navigation:
 
+```bash
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py 
+```
+Other Arguments to play with:
+| Argument      | Description                                                                                                                                                   | Default Value |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| use_sim_time  | Set to True for Gazebo simulation, False for real robot.                                                                                                     | False         |
+| classic       | Set to True to use Gazebo Classic. Set to False to use Ignition Gazebo (only applies if use_sim_time:=True).                                                 | False         |
+| joy           | Set to True to enable joystick control.                                                                                                                      | True          |
+| map_file      | Provide the directory path to launch the robot on a specified map (works only when exploration is set to False).                                             | None          |
+| exploration   | Set to True for SLAM and false for map-based navigation.                                                                                                      | True          |
+| realsense     | Set to True to launch the RealSense camera.                                                                                                                   | True          |
+___________
 
+To launch only sensors and actuators without navigation and odometry:
 ```bash
-roslaunch tortoisebotpromax_firmware bringup.launch joy:=true # Set true to get joystick control
+ros2 launch tortoisebotpromax_bringup bringup.launch.py
 ```
-For cartographer-based odometry:
-```bash
-roslaunch tortoisebotpromax_odometry carto_odometry.launch 
-```
-For rtabmap and ekf based odometry:
-```bash
-roslaunch tortoisebotpromax_odometry icp_fuse.launch 
-```
+
 ### 4.1 Map Generation
-For mapping with manual control:
 
 ```bash
-roslaunch tortoisebotpromax_slam tortoisebotpromax_slam.launch 
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py exploration:=True
 ```
-
-For mapping with autonomous navigation:
-
-Using Cartographer:
-```bash
-roslaunch tortoisebotpromax_navigation tortoisebotpromax_carto_navigation.launch exploration:=true 
-```
-Using Gmapping:
-```bash
-roslaunch tortoisebotpromax_navigation tortoisebotpromax_gmap_amcl.launch exploration:=true 
-```
+>This will ensure all the necessary nodes are up for SLAM based navigation on the robot.
 
 To save the map:
 
 ```bash
-roslaunch tortoisebotpromax_slam map_saver.launch 
+ros2 launch tortoisebotpromax_navigation map_saver.launch.py map_file_path:=/your/map/directory
 ```
 
 ### 4.2 Autonomous Navigation in the Saved Map
 
 Using Cartographer:
 ```bash
-roslaunch tortoisebotpromax_navigation tortoisebotpromax_carto_navigation.launch exploration:=false map_file:=your_map
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py exploration:=False map_file:=/your/map/directory
 ```
-Using AMCL:
+
+### 4.3 Visualizing in remote PC
+ROS domain id for robot is set to 169. So to visualize robot ros topics in remote PC we need to enter below command in terminal of remote pc everytime we open a new terminal.
+
 ```bash
-roslaunch tortoisebotpromax_navigation tortoisebotpromax_gmap_amcl.launch exploration:=false map_file:=your_map
+export ROS_DOMAIN_ID=169
 ```
 
-> [!NOTE]
-> Upon powering on the robot you'll be able to see the bootup animation on the robot
-
-![bootup](img/bootup2.gif) 
-<!-- ![bootup2](img/bootup1.gif) -->
-
-> [!NOTE]
-> Once the robot is booted up and bringup.launch is initiated, you'll see the Lidar rotating at a higher rate.
-
-## 5. Low-Level ROS Topics
+## 5. Features via ROS Topics
 
 #### `/battery/percentage`
 This topic provides information about the remaining battery percentage of the robot. 
@@ -343,31 +348,36 @@ The `/cmd_vel` topic is responsible for receiving velocity commands for the robo
 This topic is of type `int` and is used to control the Proportional-Integral-Derivative (PID) controller. Publishing `0` stops PID control, `1` starts fast PID control, `2` activates smooth PID control, `3` activate supersmooth PID control.
 Here's an example:
 ```bash
-rostopic pub -1 /pid/control std_msgs/Int32 "data: 1"
+ros2 topic pub -1 /pid/control std_msgs/Int32 "data: 1"
 ```
 #### `/diagnostics/test`
 The `/diagnostics/test` topic is utilized to run diagnostics on the robot. It serves the purpose of identifying and addressing any issues that may arise during the robot's operation. For detailed diagnostics procedures, refer to the documentation.
 
 #### `/wheel/ticks`
-This topic provides an array of ticks for all four wheels of the robot, in the format `[lf, lb, rf, rb]`. These values represent the encoder readings of the wheel ticks.
+This topic provides an array of ticks for all four wheels of the robot, in the format `[left wheel right wheel]`. These values represent the encoder readings of the wheel ticks.
 
 #### `/wheel/vel`
-The `/wheel/vel` topic sends an array of calculated velocities for each wheel on the robot, received via encoders. The format of the array is `[lf, lb, rf, rb]`, representing the actual velocity at which each wheel is moving.
+The `/wheel/vel` topic sends an array of calculated velocities for each wheel on the robot, received via encoders. The format of the array is `[left wheel right wheel]`, representing the actual velocity at which each wheel is moving.
 
-## 6. tortoisebotpromax Robot Parameters
+#### `/hill_hold_control`
+The `/hill_hold_control` topic when enabled (It can be enabled by publishing true on `/hill_hold_control` topic) holds the robot on slope without any user input.
+
+![hill_hold](img/hill_hold.gif) 
+
+## 6. Tortoisebot ProMax Robot Parameters
 
 | Parameter                   | Value                                     |
 |-----------------------------|-------------------------------------------|
 | **Wheels Type**             | Differential Wheels                       |
-| **Diameter**                | 0.1m                                      |
-| **Wheel Separation**        | 0.5m                                      |
+| **Diameter**                | 0.079m                                      |
+| **Wheel Separation**        | 0.257m                                      |
 | **Motor Type**              | Planetary DC Geared Motor                 |
-| **RPM**                     | 100                                       |
+| **RPM**                     | 112                                       |
 | **Encoder Type**            | Magnetic Encoder                          |
-| **PPR (Pulses Per Revolution)**| 498                                      |
+| **PPR (Pulses Per Revolution)**| 618.75                                     |
 | **Microcontroller**         | DOIT-ESP32 Devkit V1                      |
-| **PC Used**                 | Intel NUC i3 10th Gen                     |
-| **Robot Payload Capacity**  | 100 kgs                                   |
+| **PC Used**                 | Intel NUC i5 10th Gen                     |
+| **Robot Payload Capacity**  | 10 kgs                                   |
 | **Battery Life**            | About 3 hours                             |
 | **Battery Type**            | Lithium-ion 6-cell, 22.2V                 |
 
@@ -383,7 +393,6 @@ Here is a table summarizing the instructions for each diagnostic test:
 
 | Test Number | Test Type                    |
 |-------------|------------------------------|
-| 0           | Full Diagnostic Test         |
 | 1           | Motor and Encoder Test       |
 | 2           | Motor Direction Test         |
 | 3           | IMU Connections Test         |
@@ -391,19 +400,17 @@ Here is a table summarizing the instructions for each diagnostic test:
 
 ### Detailed Instructions
 
-1. **Full Diagnostic Test (Test Number: 0):**
-   - Run the full diagnostic test to check the overall health of the robot.
 
-2. **Motor and Encoder Test (Test Number: 1):**
+1. **Motor and Encoder Test (Test Number: 1):**
    - Check motor and encoder connections.
 
-3. **Motor Direction Test (Test Number: 2):**
+2. **Motor Direction Test (Test Number: 2):**
    - Verify motor direction.
 
-4. **IMU Connections Test (Test Number: 3):**
+3. **IMU Connections Test (Test Number: 3):**
    - Validate IMU (Inertial Measurement Unit) connections.
 
-5. **Display Connections Test (Test Number: 4):**
+4. **Display Connections Test (Test Number: 4):**
    - Confirm proper connections with the display.
 
 ### How to Run Diagnostics
@@ -412,15 +419,19 @@ To run the diagnostic tests, follow these steps:
 
 1. On your tortoisebotpromax terminal, launch the `bringup.launch` file:
    ```bash
-   roslaunch tortoisebotpromax_firmware bringup.launch
+   ros2 launch tortoisebotpromax_bringup bringup.launch
    ```
 
-2. On your slave PC or another terminal of your tortoisebotpromax, run the diagnostics test script:
+2. Open second terminal on your tortoisebotpromax terminal, run the diagnostics test script:
    ```bash
-   python3 diagnostics_test.py
+   ros2 run tortoisebotpromax_firmware robot_diagnostics.pyc
    ```
 
-3. The script will guide you through the instructions for each diagnostic test. Follow the on-screen instructions carefully.
+3. The script will guide you through the instructions for each diagnostic test. Follow the on-screen instructions carefully.For us to see the result of diagnostics,open third terminal in tortoisebotpromax terminal  and run:
+   ```bash
+   ros2 topic echo /rbl_logger
+   ```
+
 
 ### Important Notes
 - It is crucial to execute the tests with caution and follow the on-screen instructions for each test to ensure accurate results.
@@ -429,8 +440,10 @@ To run the diagnostic tests, follow these steps:
 
 By following these instructions, you can perform diagnostic tests on the tortoisebotpromax robot to identify and resolve any issues with its components.
 
-## 8. Joystick Control Instructions
-![autojoy](img/autojoyteleop.png)
+## 8. USB Ports Configuration
+> [!IMPORTANT]
+> Make sure if you dissasemble the robot, reconnect the USB ports as per the following diagram:
 
+![USB Port Connections](img/connection.png)
 
 
