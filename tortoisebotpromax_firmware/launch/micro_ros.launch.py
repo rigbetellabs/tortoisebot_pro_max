@@ -1,21 +1,14 @@
 from launch import LaunchDescription
-from launch_ros.actions import Node
+from launch.actions import ExecuteProcess
 
 def generate_launch_description():
-
     return LaunchDescription([
-        # SetEnvironmentVariable('RCUTILS_LOGGING_BUFFERED_STREAM', '1'),
-        Node(
-            package='micro_ros_agent',
-            executable='micro_ros_agent',
-            name='micro_ros_agent',
+        ExecuteProcess(
+            cmd=[
+                '/home/humble/uros_ws/install/micro_ros_agent/lib/micro_ros_agent/micro_ros_agent',
+                'serial', '--dev', '/dev/esp', '-b', '921600'
+            ],
             output='screen',
-            arguments=["serial", "--dev", "/dev/esp","-b", "921600"]),
-        
-        Node(
-        package='tortoisebotpromax_firmware',
-        executable='rbl_logger.pyc',
-        name='RBL_LOGGER',
-        )
-
+            name='micro_ros_agent'
+        ),
     ])

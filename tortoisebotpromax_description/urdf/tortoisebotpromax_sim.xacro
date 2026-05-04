@@ -1,9 +1,18 @@
 <?xml version="1.0" ?>
 <robot name="tortoisebotpromax" xmlns:xacro="http://www.ros.org/wiki/xacro">
   
+
+  <xacro:arg name="classic" default="false"/>
+
   <xacro:include filename="$(find tortoisebotpromax_description)/urdf/materials.xacro" />
   <xacro:include filename="$(find tortoisebotpromax_description)/urdf/tortoisebotpromax.trans" />
-  <xacro:include filename="$(find tortoisebotpromax_description)/urdf/tortoisebotpromax.gazebo" />
+
+  <xacro:if value="$(arg classic)">
+    <xacro:include filename="$(find tortoisebotpromax_description)/urdf/tortoisebotpromax_classic.gazebo" />
+  </xacro:if>
+  <xacro:unless value="$(arg classic)">
+    <xacro:include filename="$(find tortoisebotpromax_description)/urdf/tortoisebotpromax_ign.gazebo" />
+  </xacro:unless>
 
 <link name="base_link">
   <inertial>
@@ -124,9 +133,9 @@
     <material name="silver"/>
   </visual>
   <collision>
-    <origin xyz="-0.12095 0.0 -0.018063" rpy="0 0 0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find tortoisebotpromax_description)/meshes/front_castor_1.dae" scale="0.001 0.001 0.001"/>
+      <sphere radius="0.018063"/>
     </geometry>
   </collision>
 </link>
@@ -145,9 +154,9 @@
     <material name="silver"/>
   </visual>
   <collision>
-    <origin xyz="0.10905 0.0 -0.018063" rpy="0 0 0"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find tortoisebotpromax_description)/meshes/back_castor_1.dae" scale="0.001 0.001 0.001"/>
+      <sphere radius="0.018063"/>
     </geometry>
   </collision>
 </link>
@@ -166,9 +175,9 @@
     <material name="silver"/>
   </visual>
   <collision>
-    <origin xyz="0.0 0.119671 -0.039" rpy="0 0 0"/>
+    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
     <geometry>
-      <mesh filename="file://$(find tortoisebotpromax_description)/meshes/right_wheel_1.dae" scale="0.001 0.001 0.001"/>
+      <sphere radius="0.039"/>
     </geometry>
   </collision>
 </link>
@@ -187,9 +196,9 @@
     <material name="silver"/>
   </visual>
   <collision>
-    <origin xyz="0.0 -0.119671 -0.039" rpy="0 0 0"/>
+    <origin xyz="0 0 0" rpy="1.5708 0 0"/>
     <geometry>
-      <mesh filename="file://$(find tortoisebotpromax_description)/meshes/left_wheel_1.dae" scale="0.001 0.001 0.001"/>
+      <sphere radius="0.039"/>
     </geometry>
   </collision>
 </link>

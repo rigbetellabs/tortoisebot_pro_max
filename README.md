@@ -1,6 +1,6 @@
 
 # Tortoisebot Pro-MAX 
-## ROS2 Galactic Release
+## ROS 2 Humble Release
 
 ![tortoisebotpromax Logo](img/logo.png)
 
@@ -61,9 +61,9 @@ Holds the robot description including URDF, STL, config files for RVIZ, and Gaze
 
 | File               | Description                                 | Nodes Launched                    |
 |--------------------|---------------------------------------------|-----------------------------------|
-| [display.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_description/launch/display.launch.py)         | Launches Gazebo simulation with all necessary plugins and state publishers, along with RViz.                                                                                                                                     | robot_state_publisher, joint_state_publisher, rviz2, gazebo_ros                     |
-|[rviz.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_description/launch/rviz.launch.py)           | Launches RViz2 with necessary configuration.                                                                                                                                                                                      | rviz2 with configured settings                                                         |
-| [state_publisher.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_description/launch/state_publisher.launch.py) | Launches state publishers for the robot, including robot_state_publisher and joint_state_publisher nodes.                                                                                                                                                                                         | robot_state_publisher, joint_state_publisher                                            |
+| [display.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_description/launch/display.launch.py)         | Launches Gazebo simulation with all necessary plugins and state publishers, along with RViz.                                                                                                                                     | robot_state_publisher, joint_state_publisher, rviz2, gazebo_ros                     |
+|[rviz.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_description/launch/rviz.launch.py)           | Launches RViz2 with necessary configuration.                                                                                                                                                                                      | rviz2 with configured settings                                                         |
+| [state_publisher.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_description/launch/state_publisher.launch.py) | Launches state publishers for the robot, including robot_state_publisher and joint_state_publisher nodes.                                                                                                                                                                                         | robot_state_publisher, joint_state_publisher                                            |
 
 
 ### 1.2 tortoisebotpromax_firmware
@@ -72,42 +72,43 @@ Provides sensor and actuation topics.
 
 | File                | Description                                             | Nodes Launched                |
 |---------------------|---------------------------------------------------------|-------------------------------|
-| [auto_joy_teleop.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_firmware/launch/auto_joy_teleop.launch.py) | Launches the joy node and auto joy node for complete joystick and waypoint-based control of the robot using a joystick.                                                                                  | joy_node, auto_joy_teleop                   |
-| [hubble_scripts.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_firmware/launch/hubble_scripts.launch.py)  | Provides feedback to the controller about network data and navigation data, including network_pub node and goal_status_publisher node.                                                              | network_publisher (freezed binaries), goal_status_publisher (freezed binaries) | |
-| [realsense_d435i.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_firmware/launch/realsense_d435i.launch.py)   | Launches ROS 2 Realsense packages with point cloud enabling.|ROS 2 Realsense packages
-| [micro_ros.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_firmware/launch/micro_ros.launch.py)   | Launches MicroROS                                                                                                                                      | Micro ROS                 |
+| [auto_joy_teleop.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/auto_joy_teleop.launch.py) | Launches the joy node and auto joy node for complete joystick and waypoint-based control of the robot using a joystick.                                                                                  | joy_node, auto_joy_teleop                   |
+| [hubble_scripts.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/hubble_scripts.launch.py)  | Provides feedback to the controller about network data and navigation data, including network_pub node and goal_status_publisher node.                                                              | network_publisher (freezed binaries), goal_status_publisher (freezed binaries) | |
+| [realsense_d435i.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/realsense_d435i.launch.py)   | Launches ROS 2 Realsense packages with point cloud enabling.|ROS 2 Realsense packages
+| [micro_ros.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_firmware/launch/micro_ros.launch.py)   | Launches MicroROS                                                                                                                                      | Micro ROS                 |
 ### 1.3 tortoisebotpromax_gazebo
-Simulation environment for tortoisebotpromax in Gazebo.
+Simulation environment for tortoisebotpromax in Gazebo Classic and Ignition Gazebo (Fortress).
 
 | File                | Description                                             | Nodes Launched                |
 |---------------------|---------------------------------------------------------|-------------------------------|
-|  [gazebo.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_gazebo/launch/gazebo.launch.py)      | Launches a Gazebo environment with a specified world, along with the gazebo_ros node.                                    | gazebo_ros node                                         |
-|  [spawn_robot.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_gazebo/launch/gazebo.launch.py) | Launches a Gazebo environment with a specified world and spawns the robot with necessary plugins using gazebo_ros node. | gazebo_ros node, robot_state_publisher, joint_state_publisher, gazebo_controllers |
+|  [gazebo.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_gazebo/launch/gazebo.launch.py)      | Launches a Gazebo Classic environment with a specified world, along with the gazebo_ros node.                                    | gazebo_ros node                                         |
+|  [ignition_sim.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_gazebo/launch/ignition_sim.launch.py) | Launches an Ignition Gazebo environment with the ROS-Ignition bridge and spawn nodes. | ros_gz_sim, ros_gz_bridge, robot_state_publisher |
+|  [spawn_robot.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_gazebo/launch/spawn_robot.launch.py) | Spawns the robot in Gazebo Classic. | gazebo_ros node, robot_state_publisher, joint_state_publisher |
 
 ### 1.4 tortoisebotpromax_navigation
 Autonomous navigation of the robot using `move_base` in a known as well as an unknown environment.
 
 | File                         | Description                              | Nodes Launched                              |
 |------------------------------|------------------------------------------|------------------------------------------------------|
-| [navigation.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_navigation/launch/navigation.launch.py)| Launches all the necessary nodes for Nav2-based robot navigation with the necessary parameters for the specified robot.                                 | Nav2 navigation nodes (e.g., planner, controller, recovery nodes) with specified parameters. |
-| [map_saver.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_navigation/launch/map_saver.launch.py) | Saves the map created during exploration mode to the maps directory.                                                                                        | map_saver node |
+| [navigation.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_navigation/launch/navigation.launch.py)| Launches all the necessary nodes for Nav2-based robot navigation with the necessary parameters for the specified robot.                                 | Nav2 navigation nodes (e.g., planner, controller, recovery nodes) with specified parameters. |
+| [map_saver.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_navigation/launch/map_saver.launch.py) | Saves the map created during exploration mode to the maps directory.                                                                                        | map_saver node |
 
 ### 1.5 tortoisebotpromax_bringup
 | File       | Description                                                                                                                   |
 |------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [autobringup.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_bringup/launch/autobringup.launch.py)   | Launches the whole autonomous suite, including navigation, exploration, localization, LiDAR packages, RealSense packages, MicroROS(launched separately), simulation, state publisher, RViz, and Hubble scripts.                                 |
-| [bringup.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_bringup/launch/bringup.launch.py)       | Brings up all the sensors and hardware components on the robot, MicroROS(launched separately), LiDAR, RealSense, and Hubble scripts.                                                                                                    |
+| [autobringup.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_bringup/launch/autobringup.launch.py)   | Launches the whole autonomous suite, including navigation, exploration, localization, LiDAR packages, RealSense packages, MicroROS(launched separately), simulation, state publisher, RViz, and Hubble scripts.                                 |
+| [bringup.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_bringup/launch/bringup.launch.py)       | Brings up all the sensors and hardware components on the robot, MicroROS(launched separately), LiDAR, RealSense, and Hubble scripts.                                                                                                    |
 ### 1.6 tortoisebotpromax_slam
 Simultaneous Localization and Mapping (SLAM) for the robot.
 
 | File                    | Description                                             | Additional Information                          |
 |-------------------------|---------------------------------------------------------|--------------------------------------------------|
-| [cartographer.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_slam/launch/cartographer.launch.py)  | Launches the Cartographer node for SLAM and localization tasks.                                                                         | Cartographer node                        |
-| [slam_toolbox.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-galactic/tortoisebotpromax_slam/launch/slam_toolbox.launch.py)  | Launches the SLAM Toolbox for performing SLAM in unknown environments.                                                                  | SLAM Toolbox node                       |
+| [cartographer.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_slam/launch/cartographer.launch.py)  | Launches the Cartographer node for SLAM and localization tasks.                                                                         | Cartographer node                        |
+| [slam_toolbox.launch.py](https://github.com/rigbetellabs/tortoisebot_pro_max/blob/ros2-humble/tortoisebotpromax_slam/launch/slam_toolbox.launch.py)  | Launches the SLAM Toolbox for performing SLAM in unknown environments.                                                                  | SLAM Toolbox node                       |
 
 
 ## 2. Simulation
-For simulation, below process needs to be done in laptop/PC with ROS2 Galactic installed in it.
+For simulation, below process needs to be done in laptop/PC with ROS 2 Humble installed in it.
 
 Lets first source the models necessary for visualzing the simulation world
 ```bash
@@ -124,7 +125,7 @@ source ~/.bashrc
 Now clone the TTB-ProMax repository into your workspace:
 ```bash
 cd ~/ros2_ws/src  # Assuming ros2_ws is the name of the workspace
-git clone -b ros2-galactic https://github.com/rigbetellabs/tortoisebot_pro_max.git
+git clone -b ros2-humble https://github.com/rigbetellabs/tortoisebot_pro_max.git
 ```
 
 Install dependent packages:
@@ -139,7 +140,7 @@ cat requirements.txt | xargs sudo apt-get install -y
 
 ```bash
 cd ~/ros2_ws/src/
-git clone -b ros2-galactic https://github.com/rigbetellabs/joy_with_waypoint_nav.git
+git clone -b ros2-humble https://github.com/rigbetellabs/joy_with_waypoint_nav.git
 ```
 
 Build the workspace:
@@ -149,9 +150,14 @@ cd ~/ros2_ws
 colcon build
 ```  
 
-To Launch simulation:
+To Launch simulation (Defaults to Ignition Gazebo):
 ```bash
 ros2 launch tortoisebotpromax_bringup autobringup.launch.py use_sim_time:=True
+```
+
+To Launch simulation using Gazebo Classic:
+```bash
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py use_sim_time:=True classic:=True
 ```
 >[!NOTE] bringup.launch.py can not be launched in simulation as it is robot specific launch file to bringup all the sensors and hardware components on the robot.
 
@@ -274,6 +280,7 @@ Other Arguments to play with:
 | Argument      | Description                                                                                                                                                   | Default Value |
 |---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | use_sim_time  | Set to True for Gazebo simulation, False for real robot.                                                                                                     | False         |
+| classic       | Set to True to use Gazebo Classic. Set to False to use Ignition Gazebo (only applies if use_sim_time:=True).                                                 | False         |
 | joy           | Set to True to enable joystick control.                                                                                                                      | True          |
 | map_file      | Provide the directory path to launch the robot on a specified map (works only when exploration is set to False).                                             | None          |
 | exploration   | Set to True for SLAM and false for map-based navigation.                                                                                                      | True          |
@@ -288,7 +295,7 @@ ros2 launch tortoisebotpromax_bringup bringup.launch.py
 ### 4.1 Map Generation
 
 ```bash
-ros2 launch tortoisebotpromax_bringup autobringup.launch exploration:=True
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py exploration:=True
 ```
 >This will ensure all the necessary nodes are up for SLAM based navigation on the robot.
 
@@ -302,7 +309,7 @@ ros2 launch tortoisebotpromax_navigation map_saver.launch.py map_file_path:=/you
 
 Using Cartographer:
 ```bash
-ros2 launch tortoisebotpromax_bringup autobringup.launch exploration:=False map_file:=/your/map/directory
+ros2 launch tortoisebotpromax_bringup autobringup.launch.py exploration:=False map_file:=/your/map/directory
 ```
 
 ### 4.3 Visualizing in remote PC

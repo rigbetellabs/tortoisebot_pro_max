@@ -1,14 +1,16 @@
 <?xml version="1.0" ?>
 <robot name="tortoisebotpromax" xmlns:xacro="http://www.ros.org/wiki/xacro">
   
+  <xacro:arg name="classic" default="false"/>
+
   <xacro:include filename="$(find tortoisebotpromax_description)/urdf/materials.xacro" />
   <xacro:include filename="$(find tortoisebotpromax_description)/urdf/tortoisebotpromax.trans" />
   <xacro:include filename="$(find tortoisebotpromax_description)/urdf/tortoisebotpromax.gazebo" />
 
 <link name="base_link">
   <inertial>
-    <origin xyz="0.0033086349728696325 -0.00025576595630225947 0.08172898308487506" rpy="0 0 0"/>
-    <mass value="20.416425166212473"/>
+    <origin xyz="0.0 0.0 0.0817" rpy="0 0 0"/>
+    <mass value="5.0"/>
     <inertia ixx="0.276447" iyy="0.307544" izz="0.275594" ixy="-0.000608" iyz="-0.000208" ixz="0.007361"/>
   </inertial>
   <visual>
@@ -126,7 +128,7 @@
   <collision>
     <origin xyz="-0.12095 0.0 -0.018063" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://tortoisebotpromax_description/meshes/front_castor_1.dae" scale="0.001 0.001 0.001"/>
+      <sphere radius="0.018"/>
     </geometry>
   </collision>
 </link>
@@ -147,7 +149,7 @@
   <collision>
     <origin xyz="0.10905 0.0 -0.018063" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://tortoisebotpromax_description/meshes/back_castor_1.dae" scale="0.001 0.001 0.001"/>
+      <sphere radius="0.018"/>
     </geometry>
   </collision>
 </link>
@@ -238,17 +240,19 @@
 </joint>
 
 <joint name="right_wheel_joint" type="continuous">
-  <origin xyz="0.0 -0.119671 0.039" rpy="0 0 0"/>
+  <origin xyz="0.0 -0.1285 0.045" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="right_wheel_1"/>
   <axis xyz="-0.0 1.0 -0.0"/>
+  <dynamics damping="1.0" friction="1.0"/>
 </joint>
 
 <joint name="left_wheel_joint" type="continuous">
-  <origin xyz="0.0 0.119671 0.039" rpy="0 0 0"/>
+  <origin xyz="0.0 0.1285 0.045" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="left_wheel_1"/>
   <axis xyz="-0.0 1.0 0.0"/>
+  <dynamics damping="1.0" friction="1.0"/>
 </joint>
 
 </robot>

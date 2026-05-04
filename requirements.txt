@@ -1,13 +1,41 @@
+# System utilities
 iw
-ros-galactic-joint-state-publisher 
-ros-galactic-robot-state-publisher 
-ros-galactic-cartographer 
-ros-galactic-cartographer-ros 
-ros-galactic-gazebo-plugins 
-ros-galactic-teleop-twist-keyboard  
-ros-galactic-teleop-twist-joy 
-ros-galactic-xacro 
-ros-galactic-nav2* 
-ros-galactic-urdf 
-ros-galactic-realsense2-camera
-ros-galactic-rtabmap-ros
+
+# ROS 2 Humble core
+ros-humble-joint-state-publisher
+ros-humble-robot-state-publisher
+ros-humble-xacro
+ros-humble-urdf
+ros-humble-tf2
+ros-humble-tf2-ros
+
+# Gazebo Classic (used by gazebo.launch.py / spawn_entity.py)
+ros-humble-gazebo-ros
+ros-humble-gazebo-ros-pkgs
+
+# Ignition Gazebo (Fortress) — used by ignition_sim.launch.py
+ros-humble-ros-gz-sim
+ros-humble-ros-gz-bridge
+
+# Navigation2 stack
+ros-humble-nav2-amcl
+ros-humble-nav2-bt-navigator
+ros-humble-nav2-controller
+ros-humble-nav2-planner
+ros-humble-nav2-smoother
+ros-humble-nav2-velocity-smoother
+ros-humble-nav2-behaviors
+ros-humble-nav2-waypoint-follower
+ros-humble-nav2-map-server
+ros-humble-nav2-lifecycle-manager
+ros-humble-nav2-msgs
+ros-humble-navigation2
+
+# SLAM
+ros-humble-slam-toolbox
+ros-humble-cartographer
+ros-humble-cartographer-ros
+
+# Localization / odometry
+ros-humble-robot-localization
+

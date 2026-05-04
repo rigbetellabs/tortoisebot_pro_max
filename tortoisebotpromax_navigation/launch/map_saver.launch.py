@@ -6,10 +6,8 @@ from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
-    # Declare launch argument for map file path
     map_file_path = LaunchConfiguration('map_file_path', default=os.path.join(get_package_share_directory('tortoisebotpromax_navigation'), 'maps', 'my_map.yaml'))
 
-    # Define map_server node
     map_server_node = Node(
         package='nav2_map_server',
         executable='map_saver_cli',

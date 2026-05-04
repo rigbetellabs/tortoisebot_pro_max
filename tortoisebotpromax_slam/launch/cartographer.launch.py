@@ -51,7 +51,7 @@ def generate_launch_description():
     Node(
       package='cartographer_ros',
       executable='cartographer_node',
-      name='as21_cartographer_node',
+      name='cartographer_node',
       arguments=[
         '-configuration_directory', config_directory,
         '-configuration_basename', carto_config_basename
@@ -63,8 +63,9 @@ def generate_launch_description():
     Node(
       package='cartographer_ros',
       condition= IfCondition(exploration),
-      executable='occupancy_grid_node',
+      executable='cartographer_occupancy_grid_node',
       name='occupancy_grid_node',
+      parameters= [{'use_sim_time':use_sim_time}],
       arguments=[
         '-resolution', res,
         '-publish_period_sec', publish_period
