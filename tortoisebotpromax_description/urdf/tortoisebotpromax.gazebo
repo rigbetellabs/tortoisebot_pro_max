@@ -3,86 +3,96 @@
 
 
 <gazebo reference="base_link">
-  <mu1>100.0</mu1>
-  <mu2>100.0</mu2>
-  <selfCollide>true</selfCollide>
+  <mu1>0.5</mu1>
+  <mu2>0.5</mu2>
+  <selfCollide>false</selfCollide>
   <gravity>true</gravity>
 </gazebo>
 
 <gazebo reference="camera_link">
   <mu1>100.0</mu1>
   <mu2>100.0</mu2>
-  <selfCollide>true</selfCollide>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="lidar_1">
   <mu1>100.0</mu1>
   <mu2>100.0</mu2>
-  <selfCollide>true</selfCollide>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="lidar_base_1">
   <mu1>100.0</mu1>
   <mu2>100.0</mu2>
-  <selfCollide>true</selfCollide>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="imu_link">
   <mu1>100.0</mu1>
   <mu2>100.0</mu2>
-  <selfCollide>true</selfCollide>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="front_castor_1">
-  <mu1>0.0</mu1>
-  <mu2>0.0</mu2>
-  <selfCollide>true</selfCollide>
+  <mu1>0.01</mu1>
+  <mu2>0.01</mu2>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="back_castor_1">
-  <mu1>0.0</mu1>
-  <mu2>0.0</mu2>
-  <selfCollide>true</selfCollide>
+  <mu1>0.01</mu1>
+  <mu2>0.01</mu2>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="right_wheel_1">
   <mu1>1000.0</mu1>
   <mu2>1000.0</mu2>
-  <selfCollide>true</selfCollide>
+  <fdir1>1 0 0</fdir1>
+  <kp>10000000.0</kp>
+  <kd>100.0</kd>
+  <minDepth>0.001</minDepth>
+  <maxVel>0.1</maxVel>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
 <gazebo reference="left_wheel_1">
   <mu1>1000.0</mu1>
   <mu2>1000.0</mu2>
-  <selfCollide>true</selfCollide>
+  <fdir1>1 0 0</fdir1>
+  <kp>10000000.0</kp>
+  <kd>100.0</kd>
+  <minDepth>0.001</minDepth>
+  <maxVel>0.1</maxVel>
+  <selfCollide>false</selfCollide>
 </gazebo>
 
   <!-- ### diff plugin ### -->
   <gazebo>
     <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
-      <ros>
-        <!-- <namespace>/demo</namespace> -->
-      </ros>
+      <update_rate>50</update_rate>
 
       <!-- wheels -->
       <left_joint>left_wheel_joint</left_joint>
       <right_joint>right_wheel_joint</right_joint>
 
       <!-- kinematics -->
-      <wheel_separation>0.5</wheel_separation>
-      <wheel_diameter>0.12</wheel_diameter>
+      <wheel_separation>0.257</wheel_separation>
+      <wheel_diameter>0.08</wheel_diameter>
 
       <!-- limits -->
-      <max_wheel_torque>200</max_wheel_torque>
-      <max_wheel_acceleration>10.0</max_wheel_acceleration>
+      <max_wheel_torque>50.0</max_wheel_torque>
+      <max_wheel_acceleration>5.0</max_wheel_acceleration>
 
       <!-- output -->
-      <publish_odom>false</publish_odom>
-      <publish_odom_tf>false</publish_odom_tf>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
       <publish_wheel_tf>false</publish_wheel_tf>
 
       <odometry_frame>odom</odometry_frame>
       <robot_base_frame>base_link</robot_base_frame>
+
+      <command_topic>cmd_vel</command_topic>
     </plugin>
   </gazebo>
 
